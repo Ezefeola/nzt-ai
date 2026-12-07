@@ -73,6 +73,7 @@ Load the router of the work's phase, even when you know its guidance, unless alr
 | Evidence that the made slice works: test plans, test data, runs, defects, exploratory sessions, performance, regression; reading the work or documents for defects | `nzt-verify` |
 | Getting it to other people: version control, changelog and versions, the release pipeline, releasing, deploying or publishing, rollback, monitoring a release | `nzt-ship` |
 | Teaching the user instead of doing it for them, or continuing a topic in `Learn/` | `nzt-learn` |
+| Creating, changing or auditing an agent skill | `nzt-skills` |
 
 **References.** A router's table names files in its own `references/` folder: read the
 row's file and its *Read with* files before your first reply in that phase — the row is not
@@ -147,6 +148,8 @@ its rows apply only as far as `tech.md` declares them. Choosing them is `nzt-arc
 **In Claude Code**
 - Load a skill with the Skill tool. The user invokes one as `/nzt-software:<name>`.
 - The question tool is `AskUserQuestion`: 1–4 questions a call, 2–4 options each, Other added.
+- When a hook says a compaction is coming, update `Plan/state.json` with where the unit
+  stands (what is done, what is left), then go on: it is not a unit stop.
 - Clearing the session is `/clear`. With no usage signal, point the user at `/context`,
   which prints it.
 
