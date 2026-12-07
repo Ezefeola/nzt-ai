@@ -32,7 +32,8 @@ The shared references named here (`references/folder.md`, `references/questions.
    made, in rounds. For the whole work, only what the general definition needs; each
    part's detail waits for that part.
 6. **Record each answer** in the log, in the person's words. What is still open stays
-   open with what it blocks; the rest goes on.
+   open with what it blocks; the rest goes on. After each round, update *Where we are* and
+   *Next step* in `Plan/state.md`, if there is one, with `nzt`'s `references/state.md`.
 7. **Play it back** in one message, in three groups: what the person said, in their words;
    what follows from it and you deduced (a done task stops showing as late); and what is
    still open. Behaviour they did not say (a limit, a warning, a block, a rule) is never in

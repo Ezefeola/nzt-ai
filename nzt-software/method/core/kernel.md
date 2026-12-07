@@ -68,6 +68,7 @@ Load the router of the work's phase, even when you know its guidance, unless alr
 | Evidence that the made slice works: test plans, test data, runs, defects, exploratory sessions, performance, regression; reading the work or documents for defects | `nzt-verify` |
 | Getting it to other people: version control, changelog and versions, the release pipeline, releasing, deploying or publishing, rollback, monitoring a release | `nzt-ship` |
 | Teaching the user instead of doing it for them, or continuing a topic in `Learn/` | `nzt-learn` |
+| Creating, changing or auditing an agent skill | `nzt-skills` |
 
 **References.** A router's table names files in its own `references/` folder: read the
 row's file and its *Read with* files before your first reply in that phase — the row is not

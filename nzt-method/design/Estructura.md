@@ -36,8 +36,9 @@ Lo que sigue es la estructura **escrita y probada** en `plugin/skills/`. El borr
 | `learn` | La persona quiere aprender algo | Pregunta suelta, lección en la conversación o tema con carpeta; objetivos como unidades, ejercicios, correcciones, evaluación y repasos | `Ensenanza.md` |
 | `tools` | Falta una herramienta antes o durante el trabajo, se instala un paquete, o la persona pregunta por una | Propone, investiga en fuentes oficiales con un sí, instala con otro sí en el alcance más chico, comprueba y anota en `Docs/How/agent-tools.md` (también lo rechazado) | 10 |
 | `retro` | **Solo a mano**, cuando la persona la pide | Pregunta dónde guardarla, revisa las últimas 10 sesiones (o las elegidas) y los archivos del trabajo, y deja propuestas con destino (trabajo, método o paquete) sin cambiar nada más | 13 |
+| `skills` | La persona pide crear, modificar o auditar una skill | Lee la skill y sus vecinas, audita contra nueve reglas (genérica, sin redundancia, pasos simples, carga a demanda, referencias a un nivel, tamaños, ejemplos, frontmatter, consistente), escribe o corrige y prueba con casos; antes era `gestionar-skills`, personal y en español | — |
 
-Son **ocho entradas** en la lista de skills. Instaladas, el host las agrupa bajo el nombre del plugin: `nzt:nzt`, `nzt:define`, `nzt:approach`, `nzt:plan`, `nzt:do`, `nzt:learn`, `nzt:tools` y `nzt:retro` (M1). Ninguna nombra un host ni una herramienta
+Son **nueve entradas** en la lista de skills. Instaladas, el host las agrupa bajo el nombre del plugin: `nzt:nzt`, `nzt:define`, `nzt:approach`, `nzt:plan`, `nzt:do`, `nzt:learn`, `nzt:tools`, `nzt:retro` y `nzt:skills` (M1). Ninguna nombra un host ni una herramienta
 (principio 17). Las demás skills no repiten que se cargue `nzt`: lo asegura su
 `description` (y, como refuerzo pendiente, un hook de inicio de sesión).
 

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: audit
+expected_outcome: |
+  Audits the weekly skill and delivers a list of findings, each with its line and the rule it breaks (fixed values for one company and person, a frontmatter that cannot be read, a step that does two things, a reference that sends to another), and changes no file.
+context:
+  scaffold_script: place-files.sh

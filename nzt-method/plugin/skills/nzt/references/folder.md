@@ -27,7 +27,7 @@ Docs/
       change.md         only while a change waits for approval               (define)
   Retros/               one file per retro                                    (retro)
 Plan/
-  state.md              where the work stands                                 (plan, do, learn)
+  state.md              where the work stands, from the folder's first day    (nzt, plan, do, learn)
 <result folders>        what the work produces, one folder per piece          (do)
 ```
 

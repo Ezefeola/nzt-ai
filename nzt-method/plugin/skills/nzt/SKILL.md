@@ -1,6 +1,6 @@
 ---
 name: nzt
-description: The nzt working method's base skill - how to talk to the person and where each request goes, for any work in any domain (software, writing, a course, research, an event, a house move, learning something). Load it first in every session, before anything else, even for a question, and again after the conversation is compacted. It reads the work's state, sizes the request, works out who does it, and routes it to the method's skill that owns it - define, approach, plan, do, learn, tools or retro.
+description: The nzt working method's base skill - how to talk to the person and where each request goes, for any work in any domain (software, writing, a course, research, an event, a house move, learning something). Load it first in every session, before anything else, even for a question, and again after the conversation is compacted. It reads the work's state, sizes the request, works out who does it, and routes it to the method's skill that owns it - define, approach, plan, do, learn, tools, retro or skills.
 ---
 
 # nzt
@@ -59,7 +59,9 @@ These hold in this skill and in every other `nzt` skill, for the whole session.
    - what the result is made with or on, when changing it later would be costly (a
      program, a format, a supplier) → ask it (rule 1) before `do` starts.
 9. **Place the work.** A planned or sliced work needs a folder: use the one it has, or
-   propose where to create it. `references/folder.md` has what goes inside.
+   propose where to create it. `references/folder.md` has what goes inside. Once the
+   folder exists or is approved, create `Plan/state.md` with `references/state.md`, before
+   the skill that takes over starts.
 10. **Tell the person** how the work will go: what will happen, who does what, and what
     you go with (a package, or what you know). Write it as text, in one message, before
     you load the skill that takes over and before any question, even when the only thing
@@ -80,6 +82,7 @@ These hold in this skill and in every other `nzt` skill, for the whole session.
     | Change the units or their order | `plan` |
     | A missing tool, or the person asks for one | `tools` |
     | The person asks for a retro | `retro` |
+    | Create, change or audit a skill | `skills` |
 
 ## Done when
 

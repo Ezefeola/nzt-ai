@@ -1,0 +1,34 @@
+{
+  "description": "Saves the work's state before an automatic compaction and resumes from it afterwards (hooks/compact.sh)",
+  "hooks": {
+    "PreCompact": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/compact.sh\" pre-compact Plan/state.json nzt-software:nzt", "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/compact.sh\" post-tool Plan/state.json nzt-software:nzt", "timeout": 10 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/compact.sh\" stop Plan/state.json nzt-software:nzt", "timeout": 10 }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/compact.sh\" session-compact Plan/state.json nzt-software:nzt", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
