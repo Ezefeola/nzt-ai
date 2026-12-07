@@ -15,7 +15,7 @@ trabajo, **cómo retomar** y el **estado actual** con el próximo paso.
 | Carpeta | Qué tiene |
 |---|---|
 | `design/` | Los documentos de diseño, en español: idea, investigación, principios, paquetes, archivos, documentos y estructura |
-| `plugin/` | El plugin `nzt` para Claude Code y Codex: sus manifiestos y sus ocho skills en inglés (`nzt`, `define`, `approach`, `plan`, `do`, `learn`, `tools`, `retro`), cada una con sus casos de prueba |
+| `plugin/` | El plugin `nzt` para Claude Code y Codex: sus manifiestos y sus nueve skills en inglés (`nzt`, `define`, `approach`, `plan`, `do`, `learn`, `tools`, `retro`, `skills`) y sus hooks (`hooks/`, guardar el estado antes de compactar), cada una con sus casos de prueba |
 | `VERSION`, `release/` | La versión del plugin (la de su tag `nzt-vX.Y.Z`), el README de la rama `plugin-nzt` y las notas de cada versión; el workflow es `.github/workflows/nzt-release.yml` |
 
 ## Restricciones

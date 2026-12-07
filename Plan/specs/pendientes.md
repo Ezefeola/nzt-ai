@@ -108,6 +108,75 @@ reglas subidas, solo genéricas como están) en `Plan/specs/reglas-genericas.md`
   *Instalar nzt, el método genérico* (es y en), las de nzt-software la nombran, mods en dos
   grupos, `nzt-hub` fuera (retirado en M6) y búsqueda en las docs con Pagefind.
 
+## 6 · Guardar el estado antes de compactar (los dos plugins)
+
+**Hecho el 2026-12-06 en la rama `autocompactado`, sin commit; falta probarlo en vivo**
+(decisiones del usuario; cuando se cierre, pasa a `nzt-core/decisions.md` como D-NN):
+
+- **Para qué:** compactar temprano (300k–400k) para gastar menos tokens y evitar la zona en
+  que el agente rinde peor, sin perder lo que estaba haciendo. Solo Claude Code; Codex no
+  importa por ahora.
+- **El umbral es el de Claude Code**, el que la persona elige en el desplegable de Contexto
+  de la app (`modelSettings.<modelo>.autoCompactWindow` en `settings.json`, mínimo 100k). Los
+  hooks no miden el contexto: ningún hook recibe ese dato, y adivinar la ventana por modelo
+  era frágil (opción A, descartada).
+- **Cómo funciona (opción B):** `PreCompact` (`auto`) frena la compactación y deja una marca;
+  el siguiente `PostToolUse` le dice al agente que actualice el estado (o `Stop` lo hace
+  seguir, si el turno terminaba); escribir el archivo de estado (`Write`/`Edit`) quita la
+  marca y el siguiente intento compacta, con instrucciones para el resumen. Tope: tres
+  bloqueos, después compacta igual. `SessionStart` (`compact`) le dice que cargue la skill
+  base y relea el estado. Un `/compact` manual no se frena.
+- **Cuándo actúa:** solo en la conversación principal (con `agent_id` no hace nada: un
+  subagente compacta solo, y su estado es la tarea que recibió y lo que devuelve). Frena solo
+  si existe el archivo de estado del método (`Plan/state.md` en nzt, `Plan/state.json` en
+  nzt-software), así que los dos plugins instalados juntos no se pisan. **Sin estado** (una
+  tarea directa) no frena: le dice al resumen qué conservar y, tras compactar, que vuelva a
+  cargar la skill si la estaba usando. Siempre activo con el plugin; `NZT_COMPACT_GUARD=off`
+  en el `env` de `settings.json` lo apaga.
+- **Siempre hay estado en un trabajo que dura** (pedido del usuario: el caso sin estado no
+  debería existir). En **nzt**, `Plan/state.md` ya no espera al plan aprobado: `nzt` lo crea
+  en cuanto el trabajo planificado o por partes tiene carpeta (existente o aprobada), con
+  *What it is*, *Where we are* y *Next step*; `define` y `approach` lo actualizan después de
+  cada ronda; `plan` le suma las unidades; al retomar sin unidades, sigue la skill que nombra
+  *Where we are* (`nzt/references/state.md`, `nzt/SKILL.md` paso 9, `define` paso 6,
+  `approach` paso 9, `folder.md`). En **nzt-software** no hizo falta cambiar nada: el
+  discovery corre como unidades del plan, y `Plan/state.json` se escribe al proponerlo, en el
+  mismo turno en que `nzt` dimensiona. Quedan sin estado, a propósito, el trabajo directo y
+  el de una sola unidad.
+- **Archivos:** `hooks/compact.sh` (POSIX sh sin jq: Git Bash en Windows, `sh` en macOS y
+  Linux) y `hooks/hooks.json`, en `nzt-method/plugin/hooks/` y en
+  `nzt-software/method/hooks/` (el build lo copia a `dist/plugin/hooks/` y avisa si los dos
+  `compact.sh` difieren). En las skills: `nzt` → `references/state.md` (al aviso, actualizar
+  y seguir, no parar) y el adaptador del plugin de nzt-software (lo mismo con
+  `Plan/state.json`; no es una parada de unidad).
+- **Probado:** el script con entradas simuladas (bloqueo, aviso, `Stop`, subagente, ruta de
+  Windows, tope, sin estado con su resumen y su recarga, apagado), la puerta *Skills* de
+  `nzt-release.yml`, los dos builds, `claude plugin validate` de
+  los dos plugins, y que Claude Code lee el `hooks.json`. **Sin probar en vivo:** que el
+  reintento tras un bloqueo pase en el pedido siguiente (la doc no lo dice), y si una
+  compactación por límite de contexto llega como `auto` (bloquearla hace fallar ese pedido;
+  con umbral bajo no debería pasar). Sin Git Bash en Windows el hook no corre y la
+  compactación sigue como siempre.
+- **Para lanzarlo:** subir la versión de los dos plugins (`nzt` 0.2.0, `nzt-software` 6.1.0)
+  con sus notas.
+
+## 7 · La skill `skills` en los dos plugins
+
+**Hecho el 2026-12-06 en la rama `autocompactado`, sin commit** (pedido del usuario):
+
+- La skill personal `gestionar-skills` (`~/.claude/skills/`, en español) pasa a los dos
+  plugins en inglés como **`skills`**: `nzt:skills` y `nzt-software:skills`. Mismo contenido
+  y mismas nueve reglas, traducido sin cambiar comportamiento.
+- **Archivos:** `nzt-method/plugin/skills/skills/SKILL.md` y
+  `nzt-software/method/skills/nzt/skills/SKILL.md` (`name: nzt-skills`, el build lo publica
+  como `skills`). Iguales salvo `name` y título: un cambio va en los dos.
+- **Ruteo:** fila en la tabla de `nzt` (nzt) y en la del kernel (nzt-software).
+- **Casos:** en nzt, `skills/evals/` con `audit`, `create` y `neighbour` (nombres cortos por el
+  límite de rutas de Windows: la más larga del repo sigue en 105); en nzt-software,
+  `evals/routing/skills` (41 casos). Ninguno corrido todavía.
+- **Pendiente del usuario:** borrar `~/.claude/skills/gestionar-skills` cuando instale las
+  versiones nuevas de los plugins.
+
 ## Otras notas guardadas
 
 - Hacer el núcleo genérico para cualquier producto quedó descartado por ahora, por complejo;

@@ -473,7 +473,31 @@ ninguna skill nombra un host ni una herramienta.
    **Hecho el 2026-11-10, con commit y push:** los dos plugins en el marketplace (pendiente
    4), los mods en `mods/` con `nzt-software-state` y la landing (rama `instalacion-plugin`
    de `nzt-ai-landing`) con la instalación por plugin y búsqueda con Pagefind; detalle en
-   `Plan/specs/pendientes.md` punto 5. **Lo que sigue, en orden:** (1) PR de
+   `Plan/specs/pendientes.md` punto 5. **2026-11-11, paso (1) en curso:** descripciones de
+   los dos PR redactadas y mostradas al usuario, sin crear todavía (no hay `gh` en esta
+   máquina). Vistos al redactar, para que decida el usuario: las notas
+   `nzt-software/release/notes/v6.0.0.md` todavía dicen desinstalar la v5 con
+   `/plugin uninstall nzt@nzt` (hoy ese nombre es el método genérico) y no nombran `nzt` ni
+   `nzt-software-state`; `nzt-method/release/notes/` está vacía (el release `nzt-v0.1.0`
+   saldría solo con notas generadas); y la landing conviene mergearla después de los dos
+   releases, porque apunta a ramas `plugin-*` que nacen con ellos. **2026-11-11, pasos (1) y
+   (2):** el usuario creó y mergeó los dos PR (nzt-ai #15, `2514c0f`; landing #22) sin
+   corregir las notas. Tags `v6.0.0` y `nzt-v0.1.0` creados sobre `2514c0f` y pusheados.
+   Los dos workflows pasaron: ramas `plugin-nzt` (sin `evals/`) y `plugin-nzt-software`
+   creadas, releases publicados, `latest` = `v6.0.0`. Instalación probada en configuraciones
+   aisladas: Claude Code 2.1.319 (`CLAUDE_CONFIG_DIR`) y Codex 0.164.0 (`CODEX_HOME`)
+   instalan `nzt@nzt` 0.1.0 (ocho skills) y `nzt-software@nzt` 6.0.0. No se probó una
+   sesión con las skills cargadas (la config aislada no tiene login). **Riesgo visto:** en
+   Windows, Claude Code clona `main` entero para leer el marketplace, y la ruta más larga
+   del repo (105 caracteres, en `nzt-method/plugin/skills/*/evals/`) pasa el límite de 260
+   si la carpeta de configuración es larga (falló con la del scratchpad; con
+   `~/.claude` normal sobra margen). Posible arreglo: nombres de caso más cortos o los
+   `evals/` fuera de `plugin/`. Sin decidir. **Landing:** el deploy y las release notes de
+   la v6 fallaron porque `pagefind` se agregó solo en `package-lock.json` y el CI usa pnpm
+   con `--frozen-lockfile`; arreglado con `pnpm-lock.yaml` regenerado (commit `4762c0d` en
+   `main`, pedido por el usuario) y el sitio ya muestra la instalación nueva. Falta correr
+   *Release notes* a mano con `v6.0.0` y mergear su PR: hasta eso el pie dice "Versión 5.0.0".
+   **Lo que sigue, en orden:** (1) PR de
    `metodo-generico` a `main` en nzt-ai (ya incluye todo `pendientes-post-v5`) y PR de
    `instalacion-plugin` a `main` en la landing; (2) tras el merge, los primeros releases:
    tag `v6.0.0` (crea `plugin-nzt-software`) y tag `nzt-v0.1.0` (crea `plugin-nzt`), y

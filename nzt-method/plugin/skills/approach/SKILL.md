@@ -34,7 +34,9 @@ The shared references named here (`references/folder.md`, `references/questions.
    is built on it.
 8. **Ask in rounds** in the order of `references/decisions.md`, apart from any question
    about what the work must do, each choice written as `references/questions.md` says.
-9. **Record each answer** in the how log, in the person's words.
+9. **Record each answer** in the how log, in the person's words. After each round, update
+   *Where we are* and *Next step* in `Plan/state.md`, if there is one, with `nzt`'s
+   `references/state.md`.
 10. **Write `how.md`** with `references/how-file.md`, starting from `assets/how.md`:
     `Docs/How/how.md`, or the part's own when only that part decides it.
 11. **Load the `tools` skill** with what was chosen, even when nothing seems missing: it

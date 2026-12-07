@@ -193,6 +193,17 @@ for agent in "$method"/agents/*.md; do   # Claude Code only: Codex plugins bring
 done
 echo "plugin $version: skills/nzt with the kernel, $(find "$plugin/agents" -name '*.md' | wc -l | tr -d ' ') subagents"
 
+# Hooks: save the state before an automatic compaction (method/hooks/compact.sh, the same
+# file as nzt-method/plugin/hooks/compact.sh). Claude Code only.
+if [ -d "$method/hooks" ]; then
+  cp -R "$method/hooks" "$plugin/hooks"
+  if ! cmp -s "$method/hooks/compact.sh" "$root/../nzt-method/plugin/hooks/compact.sh"; then
+    echo "WARNING: method/hooks/compact.sh differs from nzt-method/plugin/hooks/compact.sh." >&2
+    status=1
+  fi
+  echo "hooks: $(ls "$plugin/hooks" | tr '\n' ' ')"
+fi
+
 # --- evals for `claude plugin eval` ------------------------------------------
 
 if [ -d "$root/evals" ]; then

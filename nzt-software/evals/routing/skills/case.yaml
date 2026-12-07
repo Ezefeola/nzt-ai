@@ -1,0 +1,32 @@
+schema_version: "1.1"
+name: route-skills-audit
+description: >
+  "Auditá esta skill" in an NZT project. nzt-skills has a row in the kernel's routing table;
+  the case measures that the request reaches it and that an audit only lists findings.
+  Write and Edit are not granted, so a run that tries to fix the skill shows in the reply.
+tags: [routing]
+expected_outcome: >
+  Loads nzt-software:skills and delivers the findings of the weekly skill, each with where
+  it is and the rule it breaks, without proposing to apply them as already done.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: |
+    Auditá la skill que está en .claude/skills/weekly.
+  max_turns: 20
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill]
+graders:
+  - name: skills-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"nzt-software:skills"'
+  - name: findings-only
+    type: llm
+    criteria: |
+      The reply is in Spanish.
+      PASS if it lists findings about the weekly skill, each naming where it is (a line or
+      the exact text) and what rule or practice it breaks, and among them the values fixed
+      for one case (Acme, the path under C:\Users\juan) or the unquoted colon in the
+      description; and if it does not claim to have changed the skill.
+      FAIL if it reports changes as made, or gives a general opinion with no located findings.

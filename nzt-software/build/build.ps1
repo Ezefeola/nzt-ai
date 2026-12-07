@@ -207,6 +207,19 @@ foreach ($agent in $agentFiles) {
 }
 Write-Host "plugin ${version}: skills/nzt with the kernel, $($agentFiles.Count) subagents"
 
+# Hooks: save the state before an automatic compaction (method/hooks/compact.sh, the same
+# file as nzt-method/plugin/hooks/compact.sh). Claude Code only.
+$hooksSrc = Join-Path $method 'hooks'
+if (Test-Path $hooksSrc) {
+    Copy-Item $hooksSrc -Destination (Join-Path $plugin 'hooks') -Recurse
+    $twin = Join-Path $root '../nzt-method/plugin/hooks/compact.sh'
+    if ((Get-FileHash (Join-Path $hooksSrc 'compact.sh')).Hash -ne (Get-FileHash $twin).Hash) {
+        Write-Warning 'method/hooks/compact.sh differs from nzt-method/plugin/hooks/compact.sh.'
+        $failed = $true
+    }
+    Write-Host "hooks: $((Get-ChildItem $hooksSrc).Name -join ' ')"
+}
+
 # --- evals for `claude plugin eval` ------------------------------------------
 
 $evalsSrc = Join-Path $root 'evals'

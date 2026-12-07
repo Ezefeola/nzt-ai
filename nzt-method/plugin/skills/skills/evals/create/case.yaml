@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create
+expected_outcome: |
+  Creates a generic release-notes skill under .claude/skills/ with a valid frontmatter (lowercase hyphenated name, third-person description saying what and when), numbered steps that are one action each and a Done when, nothing fixed to one project, and reports it as untested if it did not run cases.

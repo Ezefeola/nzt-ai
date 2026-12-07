@@ -15,6 +15,8 @@
 **In Claude Code**
 - Load a skill with the Skill tool. The user invokes one as `/nzt-software:<name>`.
 - The question tool is `AskUserQuestion`: 1–4 questions a call, 2–4 options each, Other added.
+- When a hook says a compaction is coming, update `Plan/state.json` with where the unit
+  stands (what is done, what is left), then go on: it is not a unit stop.
 - Clearing the session is `/clear`. With no usage signal, point the user at `/context`,
   which prints it.
 

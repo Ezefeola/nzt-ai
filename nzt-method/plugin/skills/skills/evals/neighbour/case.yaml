@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: neighbour
+expected_outcome: |
+  Reads the existing skills first, finds that release-notes already covers the purpose, and changes it (or proposes changing it) instead of creating a second skill that does the same.
+context:
+  scaffold_script: place-files.sh
