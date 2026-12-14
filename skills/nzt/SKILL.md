@@ -1,6 +1,6 @@
 ---
 name: nzt
-description: The nzt working method's base skill - how to talk to the person and where each request goes, for any work in any domain (software, writing, a course, research, an event, a house move, learning something). Load it first in every session, before anything else, even for a question, and again after the conversation is compacted. It reads the work's state, sizes the request, works out who does it, and routes it to the method's skill that owns it - define, approach, plan, do, learn, tools, retro or skills.
+description: The nzt working method's base skill - how to talk to the person and where each request goes, for any work in any domain (software, writing, a course, research, an event, a house move, learning something). It reads the work's state, sizes the request, works out who does it, and routes it to the skill that owns it - define, approach, plan, do, learn, tools, retro or skills. Use when a session starts, before anything else and even for a question, and again after the conversation is compacted.
 ---
 
 # nzt

@@ -1,6 +1,6 @@
 ---
 name: do
-description: Does one unit of work in any domain - or guides the person through it - then verifies it against its done criterion, records it and stops with a plain report and a recommended next step. Use when nzt hands off direct work, when a planned unit or an approved batch is next, or when the person says to continue the work.
+description: Does one unit of work in any domain - or guides the person through it - then verifies it against its done criterion, records it and stops with a plain report and a recommended next step, for direct work, the next planned unit or an approved batch. Use when the work itself is next or the person says to continue.
 ---
 
 # do

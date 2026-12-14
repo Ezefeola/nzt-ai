@@ -1,6 +1,6 @@
 ---
 name: tools
-description: Proposes, researches, installs, checks and records the tools the agent works through (a plugin, an MCP server, a program, or a domain package) for any work in any domain, always asking the person and never adding one on its own. Use after approach settles what a work is made with, even when nothing seems missing; whenever a tool would do the work better or something is missing, before or in the middle of the work; when a domain package is to be installed; or when the person asks whether there is a plugin, MCP or tool for what they want.
+description: Proposes, researches, installs, checks and records the tools the agent works through (a plugin, an MCP server, a program, or a domain package) for any work in any domain, always asking the person and never adding one on its own - after approach settles what a work is made with, even when nothing seems missing, before or in the middle of the work, or to install a domain package. Use when a tool would help or the person asks whether there is one for what they want.
 ---
 
 # tools

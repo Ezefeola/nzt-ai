@@ -1,6 +1,6 @@
 ---
 name: define
-description: Agrees what a work must achieve and for whom, in any domain (an app, a course, a book, an event, a house move, research) - interviews the person in plain language, keeps every question and answer, writes the work's definition and each part's, and turns a change to what was agreed into a proposal the person approves. Use when nzt hands off new or unclear planned work, when a part is about to be worked on and has no definition or an open question that blocks it, when the person wants to add, change or remove something already agreed, or when they ask for a spec, brief or requirements.
+description: Agrees what a work must achieve and for whom, in any domain (an app, a course, a book, an event, a house move, research) - interviews the person in plain language, keeps every question and answer, writes the work's definition and each part's, turns a change to what was agreed into a proposal the person approves, and writes a spec, brief or requirements; also for a part with no definition or with an open question that blocks it. Use when what the work must do is new, unclear or changing.
 ---
 
 # define
