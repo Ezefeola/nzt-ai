@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Use when a plan has to be built, approved, changed, executed or resumed, when a feature the user accepted is closed, and whenever Plan/state.json is read or written - its schema lives here.
+description: Builds, approves, changes, runs and resumes the plan, closes a feature the user accepted, and holds the schema of Plan/state.json. Use when a plan is involved or Plan/state.json is read or written.
 ---
 
 # Plan and execution
@@ -80,8 +80,7 @@ it, continue with the rest, and resolve it with the user.
 | Next | Copied from the agreed plan, never invented |
 
 Show what the user can try, not which files exist. Stop early, and say why, when the unit
-turns out bigger than one (re-cut it), when something changes the plan (set `waiting_on`),
-or when the context is heavy.
+turns out bigger than one (re-cut it) or when something changes the plan (set `waiting_on`).
 
 ## Resume
 

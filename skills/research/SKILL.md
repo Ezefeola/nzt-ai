@@ -1,6 +1,6 @@
 ---
 name: research
-description: Use before stating or building on how an external system, API, library, standard or agent tool (an MCP server) behaves: the version in use, the authoritative source, every claim labelled.
+description: Checks how an external system, API, library, standard or agent tool (an MCP server) behaves - the version in use, the authoritative source, every claim labelled. Use when about to state or build on such behavior.
 ---
 
 # Research — how something outside the project behaves

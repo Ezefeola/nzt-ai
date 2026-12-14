@@ -1,6 +1,6 @@
 ---
 name: architecture
-description: Use when how it is made has to be decided before the work - its parts and boundaries, technologies and practices, the agent's tools, the domain model, one feature's technical design, integrations, decision records, debt, diagrams.
+description: Decides how the product is made - parts and boundaries, technologies and practices, the agent's tools, the domain model, a feature's technical design, integrations, decision records, debt, diagrams. Use when that is undecided.
 ---
 
 # Architecture — how it is made

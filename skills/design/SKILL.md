@@ -1,6 +1,6 @@
 ---
 name: design
-description: Use when the form of what a person perceives or operates has to be decided - layout, content, states and navigation, a mockup or prototype, the design system and voice, a usability review, the end user's manual.
+description: Decides the form of what a person perceives or operates - layout, content, states and navigation, mockups and prototypes, the design system and voice, usability reviews, the user's manual. Use when that form is undecided.
 ---
 
 # Design — the form of what a person perceives and operates

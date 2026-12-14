@@ -1,6 +1,6 @@
 ---
 name: nzt
-description: NZT's working method - the rules for every reply and where each request goes. Load it first in every session, before anything else, even for a question, and again after the conversation is compacted.
+description: NZT's working method - the rules for every reply and where each request goes. Use when a session starts, before anything else and even for a question, and again after the conversation is compacted.
 ---
 
 # NZT
@@ -40,17 +40,12 @@ report: no plan, no state. **Standard and full** work run all five steps:
 A **unit** is the smallest piece that can be delivered and reviewed on its own: one spec,
 one story, one design, one test set. Every unit ends at a safe point, state written before
 the report, and **stops**. Units chain only through a batch the user chose, and a batch
-stops anyway at a failure, a contradiction, a blocking question, or past 40% of context.
+stops anyway at a failure, a contradiction or a blocking question.
 
 ## Context
 
-The session is disposable; the state file is not.
-
-- Read usage from the host's signal. With none, say so once and what you observe instead
-  (units closed, how much was read). **Never invent a percentage.**
-- Under 30% used, say nothing; from 30%, recommend clearing; past 40%, strongly — in the
-  report that crosses the mark. Clearing is safe only after the state is written. **You
-  recommend; the user clears.**
+The session is disposable; the state file is not: it is written before every stop, so a
+compaction or a new session loses nothing.
 
 ## State
 
@@ -150,8 +145,6 @@ its rows apply only as far as `tech.md` declares them. Choosing them is `nzt-arc
 - The question tool is `AskUserQuestion`: 1–4 questions a call, 2–4 options each, Other added.
 - When a hook says a compaction is coming, update `Plan/state.json` with where the unit
   stands (what is done, what is left), then go on: it is not a unit stop.
-- Clearing the session is `/clear`. With no usage signal, point the user at `/context`,
-  which prints it.
 
 **In Codex**
 - Load a skill by reading its `SKILL.md` in this plugin's `skills/<x>/` folder, next to this

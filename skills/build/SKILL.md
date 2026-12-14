@@ -1,6 +1,6 @@
 ---
 name: build
-description: Use when the work is produced or changed - implementing a story, fixing a defect, refactoring, removing behavior, touching dependencies or secrets, and the automated tests that ship with it.
+description: Produces or changes the work - implementing a story, fixing a defect, refactoring, removing behavior, dependencies, secrets - with the automated tests that ship with it. Use when the work product changes.
 ---
 
 # Build — producing the work

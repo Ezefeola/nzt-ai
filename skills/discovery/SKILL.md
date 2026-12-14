@@ -1,6 +1,6 @@
 ---
 name: discovery
-description: Use when what it must do and for whom has to be agreed - purpose, rules, scope, vocabulary, specs and stories, changing what was agreed, or reconstructing it from existing work.
+description: Agrees what the work must do and for whom - purpose, rules, scope, vocabulary, specs and stories, changes to what was agreed, or reconstructing it from existing work. Use when any of that is not agreed yet.
 ---
 
 # Discovery — what it must do and for whom

@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Use when what was made needs evidence - test plans from a story, test data, running scenarios, exploratory sessions, performance, regression, defects - or reading the work or documents for what does not hold.
+description: Produces evidence that what was made works - test plans, test data, runs, exploratory sessions, performance, regression, defects - and reads work or documents for what does not hold. Use when what was made needs evidence.
 ---
 
 # Verify — evidence that it works
