@@ -1,6 +1,6 @@
 ---
 name: retro
-description: Reviews how a piece of work went, in any domain, and writes a file of improvement proposals for the work itself, for the nzt method and for domain packages, each tied to a moment where the work cost more than it should. Use only when the person asks for a retro, a review of how the work or the sessions went, or lessons learned; never offer or start it on your own. It changes nothing but its own file.
+description: Reviews how a piece of work went, in any domain, and writes a file of improvement proposals for the work itself, for the nzt method and for domain packages, each tied to a moment where the work cost more than it should; it changes nothing but its own file and is never offered or started on its own. Use when the person asks for a retro, a review of how the work or the sessions went, or lessons learned.
 ---
 
 # retro

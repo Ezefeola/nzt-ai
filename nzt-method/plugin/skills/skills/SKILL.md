@@ -1,6 +1,6 @@
 ---
 name: skills
-description: Creates, changes or audits a skill and its reference files against skill-authoring best practices. Use when creating a new skill, changing an existing one or auditing its quality, this one included.
+description: Creates, changes or audits a skill and its reference files against skill-authoring best practices. Use when creating, changing or auditing a skill, this one included.
 ---
 
 # skills
