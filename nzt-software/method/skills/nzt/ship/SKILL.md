@@ -1,6 +1,6 @@
 ---
 name: nzt-ship
-description: Use when the work goes to other people - version control, changelog and versions, the release pipeline, releasing, deploying or publishing, monitoring a release, rolling back.
+description: Takes the work to other people - version control, changelog and versions, the release pipeline, releasing, deploying or publishing, monitoring a release, rolling back. Use when the work has to reach other people.
 ---
 
 # Ship — getting it to other people

@@ -1,6 +1,6 @@
 ---
 name: nzt-retro
-description: Use only when the user asks for a retro of a session: proposals to improve the project and NZT from where the agent stumbled, written to a file outside the repo. Changes nothing else.
+description: Writes proposals to improve the project and NZT from where a session stumbled, to a file outside the repo, and changes nothing else. Use when the user asks for a retro of a session, never otherwise.
 ---
 
 # Retro — proposals from where a session stumbled

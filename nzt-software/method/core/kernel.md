@@ -35,17 +35,12 @@ report: no plan, no state. **Standard and full** work run all five steps:
 A **unit** is the smallest piece that can be delivered and reviewed on its own: one spec,
 one story, one design, one test set. Every unit ends at a safe point, state written before
 the report, and **stops**. Units chain only through a batch the user chose, and a batch
-stops anyway at a failure, a contradiction, a blocking question, or past 40% of context.
+stops anyway at a failure, a contradiction or a blocking question.
 
 ## Context
 
-The session is disposable; the state file is not.
-
-- Read usage from the host's signal. With none, say so once and what you observe instead
-  (units closed, how much was read). **Never invent a percentage.**
-- Under 30% used, say nothing; from 30%, recommend clearing; past 40%, strongly — in the
-  report that crosses the mark. Clearing is safe only after the state is written. **You
-  recommend; the user clears.**
+The session is disposable; the state file is not: it is written before every stop, so a
+compaction or a new session loses nothing.
 
 ## State
 

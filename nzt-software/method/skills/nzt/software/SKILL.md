@@ -1,6 +1,6 @@
 ---
 name: nzt-software
-description: Use for the code of a component Docs/Architecture/tech.md declares - its language, framework and practices (C#, .NET, Blazor, DDD, backend, frontend) - before designing, writing, testing or shipping it.
+description: Holds the rules for the code of a component Docs/Architecture/tech.md declares - language, framework and practices (C#, .NET, Blazor, DDD, backend, frontend). Use when designing, writing, testing or shipping that code.
 ---
 
 # Software rules

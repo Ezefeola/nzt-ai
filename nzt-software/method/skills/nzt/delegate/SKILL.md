@@ -1,6 +1,6 @@
 ---
 name: nzt-delegate
-description: Use before handing work to a subagent - a reading, or a unit the approved plan marked parallel: whether the mode allows it, the prompt, and how to check what comes back.
+description: Prepares a handoff to a subagent, a reading or a unit the approved plan marked parallel - whether the mode allows it, the prompt, and how to check what comes back. Use when handing work to a subagent.
 ---
 
 # Delegating to a subagent

@@ -1,6 +1,6 @@
 ---
 name: nzt
-description: Use when work starts, when resuming a session, or when it is unclear which phase the work belongs to. Reads the state, classifies and sizes the request, picks the phases and hands off.
+description: Reads the state, classifies and sizes the request, picks its phases and hands off. Use when work starts, when resuming a session, or when it is unclear which phase the work belongs to.
 ---
 
 # NZT entry point

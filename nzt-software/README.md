@@ -35,7 +35,7 @@ NZT exists to prevent:
 | Without NZT | With NZT |
 |---|---|
 | Writes code before anyone defined what it has to do | Functional analysis first, and whatever is undefined **is a question, not an assumption** |
-| Starts and does not stop until something breaks | Cuts the work into reviewable units and **stops to wait for you** at the end of each one; to move faster you give it a closed batch (N units, or up to a milestone), and it still stops past 40% of context |
+| Starts and does not stop until something breaks | Cuts the work into reviewable units and **stops to wait for you** at the end of each one; to move faster you give it a closed batch (N units, or up to a milestone), and it still stops at a failure or a blocking question |
 | Runs out of context and you lose the thread | The plan and the state live in `Plan/state.json`: work resumes without explaining it again |
 | Picks the pattern it likes today, different from yesterday's | The technical document (`Docs/Architecture/tech.md`) decides, and **only what that document declares applies** |
 | Tells you it works | Reports what happened: the test that failed, the step it skipped, the assumption it made |

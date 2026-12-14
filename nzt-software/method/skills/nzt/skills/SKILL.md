@@ -1,6 +1,6 @@
 ---
 name: nzt-skills
-description: Creates, changes or audits a skill and its reference files against skill-authoring best practices. Use when creating a new skill, changing an existing one or auditing its quality, this one included.
+description: Creates, changes or audits a skill and its reference files against skill-authoring best practices. Use when creating, changing or auditing a skill, this one included.
 ---
 
 # Skills — create, change or audit a skill
@@ -32,9 +32,10 @@ Every skill meets all of them; each miss is a finding.
 7. **Examples only where the form cannot be deduced.** One concrete example for what is
    particular to the house; none for what the agent already writes well.
 8. **Frontmatter.** `name` in lowercase and hyphens, up to 64 characters, without "claude"
-   or "anthropic". `description` in third person, up to 1,024 characters: what it does and
-   when to use it, with the terms that trigger it. If the `description` contains `: `
-   (colon and space), it goes in double quotes; otherwise the frontmatter cannot be read.
+   or "anthropic". `description` in third person, up to 1,024 characters: first what it does,
+   with the terms that trigger it, then one short final sentence starting `Use when`.
+   If the `description` contains `: ` (colon and space), it goes in double quotes;
+   otherwise the frontmatter cannot be read.
 9. **Consistent and stable.** One term per concept; nothing with an expiry date; paths
    with `/`.
 

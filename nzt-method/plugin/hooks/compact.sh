@@ -113,7 +113,7 @@ case "$event" in
 
   session-compact)
     rm -rf "$marks"
-    echo "This conversation was just compacted. Load the $skill skill again, read $state and the references the current unit uses, and continue from where the state says the work is. Do not ask the person for anything the state already answers."
+    echo "This conversation was just compacted. Load the $skill skill again and read $state. Then load again the skills the current unit uses (the router of its phase, and the ones that router loads for its work) and read again the references it uses: references do not survive compaction. Continue from where the state says the work is. Do not ask the person for anything the state already answers."
     ;;
 esac
 exit 0

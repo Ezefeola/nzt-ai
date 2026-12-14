@@ -1,6 +1,6 @@
 ---
 name: nzt-learn
-description: Use when the user wants to acquire or improve a skill instead of having it built for them: learning, practising, being corrected, assessed, or keeping it from fading.
+description: Helps the user acquire or improve a skill instead of building it for them - learning, practising, being corrected, assessed, or keeping it from fading. Use when the user wants to learn rather than get the work done.
 ---
 
 # Learn — the person acquires the skill
